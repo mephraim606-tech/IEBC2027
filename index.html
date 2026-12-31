@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Year Special Appreciation | IEBC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Extracted from your attached IEBC flyer */
+      --navy-deep: #07194a;
+      --royal-blue: #0d2b80;
+      --accent-blue: #2356d4;
+      --gold: #f5c518;
+      --white: #ffffff;
+      --muted: #cfd9f5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      background: linear-gradient(155deg, var(--navy-deep) 0%, var(--royal-blue) 52%, var(--accent-blue) 100%);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top White Header for Centered Logo */
+    .top-header {
+      background-color: var(--white);
+      padding: 16px 20px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+      position: relative;
+      z-index: 10;
+    }
+
+    .top-header img {
+      max-height: 75px;
+      width: auto;
+      display: block;
+      margin: 0 auto 6px;
+    }
+
+    .org-subtitle {
+      color: var(--royal-blue);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    /* Main Content */
+    .container {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 28px 18px 20px;
+      text-align: center;
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* Card Wrapper around Flyer Preview */
+    .editor-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0a1f5c;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Hidden File Input */
+    #photoInput {
+      display: none;
+    }
+
+    /* Controls */
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .zoom-row {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .zoom-row.active {
+      display: flex;
+    }
+
+    .zoom-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-upload {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-upload:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-download {
+      background: var(--gold);
+      color: var(--navy-deep);
+      box-shadow: 0 8px 20px rgba(245, 197, 24, 0.3);
+    }
+
+    .btn-download:hover {
+      background: #ffd43b;
+    }
+
+    .btn-download:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .tip-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Footer Watermark */
+    .watermark {
+      text-align: center;
+      padding: 20px 16px 26px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 0.5px;
+    }
+
+    .watermark strong {
+      color: var(--white);
+    }
+  </style>
+</head>
+<body>
+  <!-- White Top Header for Logo -->
+  <header class="top-header">
+    <img src="logo.png" alt="IEBC Logo" onerror="this.style.display='none'" />
+    <div class="org-subtitle">
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="badge">2027 Edition</span>
+    <h1>New Year Special Appreciation</h1>
+    <p class="lead">
+      Upload your photo to place it inside the circle, adjust if needed, and download your personalized flyer to share.
+    </p>
+
+    <div class="editor-card">
+      <div class="canvas-wrapper" id="canvasWrapper" title="Click to upload or drag to reposition your photo">
+        <canvas id="flyerCanvas" width="1080" height="1080"></canvas>
+      </div>
+
+      <input type="file" id="photoInput" accept="image/*" />
+
+      <div class="controls">
+        <div class="zoom-row" id="zoomRow">
+          <span>Zoom</span>
+          <input type="range" id="zoomSlider" min="1" max="3" step="0.02" value="1" />
+        </div>
+
+        <button class="btn btn-download" id="downloadBtn" disabled>
+          Download Flyer
+        </button>
+
+        <div class="btn-row">
+          <button class="btn btn-upload" id="uploadBtn">
+            Upload Your Photo
+          </button>
+        </div>
+
+        <p class="tip-text" id="tipText">
+          Tap the circle above or click "Upload Your Photo" to begin.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="watermark">
+    <strong>&copy; 2027 IEBC</strong> &bull; Ikwerre/Emolga Battalion Council
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CIRCLE SLOT CONFIGURATION (1080 x 1080 canvas)
+    // Adjust these 3 numbers to match the exact transparent circle in your PNG:
+    // =========================================================================
+    const CIRCLE = {
+      x: 540,       // Center X (540 = exact horizontal center of 1080)
+      y: 540,       // Center Y (540 = exact vertical center of 1080)
+      radius: 210   // Radius of the circle in pixels
+    };
+
+    const FLYER_SRC = "IEBCNewyear.png";
+
+    const canvas = document.getElementById("flyerCanvas");
+    const ctx = canvas.getContext("2d");
+    const photoInput = document.getElementById("photoInput");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const zoomRow = document.getElementById("zoomRow");
+    const zoomSlider = document.getElementById("zoomSlider");
+    const tipText = document.getElementById("tipText");
+    const canvasWrapper = document.getElementById("canvasWrapper");
+
+    const flyerImg = new Image();
+    let flyerLoaded = false;
+
+    const userImg = new Image();
+    let userLoaded = false;
+
+    let scale = 1;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    // Load flyer overlay PNG
+    flyerImg.onload = () => {
+      flyerLoaded = true;
+      drawCanvas();
+    };
+    flyerImg.onerror = () => {
+      flyerLoaded = false;
+      drawCanvas();
+    };
+    flyerImg.src = FLYER_SRC;
+
+    function drawCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 1. Base background (visible only if IEBCNewyear.png is still loading)
+      ctx.fillStyle = "#0d2b80";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 2. Draw circular photo slot
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(CIRCLE.x, CIRCLE.y, CIRCLE.radius, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+
+      if (userLoaded) {
+        // Fill (cover) the circle automatically
+        const diameter = CIRCLE.radius * 2;
+        const imgAspect = userImg.width / userImg.height;
+        let drawW, drawH;
+
+        if (imgAspect > 1) {
+          // Landscape photo
+          drawH = diameter * scale;
+          drawW = drawH * imgAspect;
+        } else {
+          // Portrait or square photo
+          drawW = diameter * scale;
+          drawH = drawW / imgAspect;
+        }
+
+        const drawX = CIRCLE.x - drawW / 2 + offsetX;
+        const drawY = CIRCLE.y - drawH / 2 + offsetY;
+        ctx.drawImage(userImg, drawX, drawY, drawW, drawH);
+      } else {
+        // Instruction placeholder inside the circle before upload
+        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.fillRect(
+          CIRCLE.x - CIRCLE.radius,
+          CIRCLE.y - CIRCLE.radius,
+          CIRCLE.radius * 2,
+          CIRCLE.radius * 2
+        );
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "700 34px Montserrat, sans-serif";
+        ctx.fillText("UPLOAD IMAGE", CIRCLE.x, CIRCLE.y - 16);
+        ctx.font = "400 24px Montserrat, sans-serif";
+        ctx.fillStyle = "#cfd9f5";
+        ctx.fillText("Tap here to add photo", CIRCLE.x, CIRCLE.y + 28);
+      }
+      ctx.restore();
+
+      // 3. Draw your transparent flyer PNG on top of the photo
+      if (flyerLoaded) {
+        ctx.drawImage(flyerImg, 0, 0, canvas.width, canvas.height);
+      }
+
+      // 4. Subtle dashed guide ring when no image is uploaded yet
+      if (!userLoaded) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(CIRCLE.x, CIRCLE.y, CIRCLE.radius, 0, Math.PI * 2);
+        ctx.setLineDash([16, 12]);
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = "#f5c518";
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // Trigger file picker
+    uploadBtn.addEventListener("click", () => photoInput.click());
+    canvasWrapper.addEventListener("click", () => {
+      if (!userLoaded) photoInput.click();
+    });
+
+    // Handle photo upload
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        userImg.onload = () => {
+          userLoaded = true;
+          scale = 1;
+          offsetX = 0;
+          offsetY = 0;
+          zoomSlider.value = "1";
+          zoomRow.classList.add("active");
+          downloadBtn.disabled = false;
+          uploadBtn.textContent = "Change Photo";
+          tipText.textContent = "Drag your photo inside the circle or use the zoom slider to adjust.";
+          drawCanvas();
+        };
+        userImg.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Zoom control
+    zoomSlider.addEventListener("input", (e) => {
+      scale = parseFloat(e.target.value);
+      drawCanvas();
+    });
+
+    // Drag to reposition (mouse & touch)
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * canvas.width,
+        y: ((clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    function startDrag(e) {
+      if (!userLoaded) return;
+      isDragging = true;
+      const pos = getPointerPos(e);
+      startX = pos.x - offsetX;
+      startY = pos.y - offsetY;
+    }
+
+    function moveDrag(e) {
+      if (!isDragging || !userLoaded) return;
+      if (e.cancelable) e.preventDefault();
+      const pos = getPointerPos(e);
+      offsetX = pos.x - startX;
+      offsetY = pos.y - startY;
+      drawCanvas();
+    }
+
+    function endDrag() {
+      isDragging = false;
+    }
+
+    canvasWrapper.addEventListener("mousedown", startDrag);
+    window.addEventListener("mousemove", moveDrag);
+    window.addEventListener("mouseup", endDrag);
+
+    canvasWrapper.addEventListener("touchstart", startDrag, { passive: true });
+    canvasWrapper.addEventListener("touchmove", moveDrag, { passive: false });
+    window.addEventListener("touchend", endDrag);
+
+    // Download final image
+    downloadBtn.addEventListener("click", () => {
+      if (!userLoaded) return;
+      const link = document.createElement("a");
+      link.download = "IEBC-NewYear-Appreciation.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    // Initial render
+    drawCanvas();
+  </script>
+</body>
+</html>
